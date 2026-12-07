@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>500</width><height>260</height></rect></property>
+  <property name="windowTitle"><string>Hai cột</string></property>
+  <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,2">
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item><widget class="QLabel" name="lblTrai"><property name="text"><string>Danh sách</string></property></widget></item>
+     <item><widget class="QListWidget" name="lstTrai"/></item>
+     <item><widget class="QPushButton" name="btnThem"><property name="text"><string>Thêm</string></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTextEdit" name="txtPhai"/>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

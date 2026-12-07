@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>500</width>
+    <height>260</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Hai cột</string>
+  </property>
+  <widget class="QLabel" name="lblTrai">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>11</y>
+     <width>157</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Danh sách</string>
+   </property>
+  </widget>
+  <widget class="QListWidget" name="lstTrai">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>33</y>
+     <width>157</width>
+     <height>184</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btnThem">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>223</y>
+     <width>157</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Thêm</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="txtPhai">
+   <property name="geometry">
+    <rect>
+     <x>174</x>
+     <y>11</y>
+     <width>315</width>
+     <height>238</height>
+    </rect>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

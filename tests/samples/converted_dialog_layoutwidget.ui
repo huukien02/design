@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>420</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Chọn</string>
+  </property>
+  <widget class="QGroupBox" name="grpThem">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>110</y>
+     <width>380</width>
+     <height>170</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Thêm</string>
+   </property>
+   <widget class="QCheckBox" name="chkA">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>27</y>
+      <width>358</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Tham gia CLB</string>
+    </property>
+   </widget>
+   <widget class="QSlider" name="sldDiem">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>57</y>
+      <width>358</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="minimum">
+     <number>0</number>
+    </property>
+    <property name="maximum">
+     <number>99</number>
+    </property>
+    <property name="orientation">
+     <enum>Qt::Orientation::Horizontal</enum>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnGui">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>133</y>
+      <width>358</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Gửi</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QLabel" name="lblHoi">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>20</y>
+     <width>200</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Em thích môn nào?</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="radToan">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>58</y>
+     <width>103</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Toán</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="radVan">
+   <property name="geometry">
+    <rect>
+     <x>129</x>
+     <y>58</y>
+     <width>102</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Văn</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="radTin">
+   <property name="geometry">
+    <rect>
+     <x>237</x>
+     <y>58</y>
+     <width>103</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Tin học</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

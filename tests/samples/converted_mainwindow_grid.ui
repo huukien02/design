@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>279</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Máy tính tuổi</string>
+  </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>9</y>
+     <width>54</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Họ tên:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="txtTen">
+   <property name="geometry">
+    <rect>
+     <x>69</x>
+     <y>9</y>
+     <width>322</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>41</y>
+     <width>54</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Năm sinh:</string>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="spnNam">
+   <property name="geometry">
+    <rect>
+     <x>69</x>
+     <y>41</y>
+     <width>322</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="minimum">
+    <number>0</number>
+   </property>
+   <property name="maximum">
+    <number>3000</number>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btnTinh">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>73</y>
+     <width>382</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Tính tuổi</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="txtKetQua">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>105</y>
+     <width>382</width>
+     <height>165</height>
+    </rect>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

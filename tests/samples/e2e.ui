@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>360</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Cửa sổ</string>
+  </property>
+  <widget class="QGroupBox" name="grp1">
+   <property name="geometry">
+    <rect>
+     <x>240</x>
+     <y>40</y>
+     <width>220</width>
+     <height>150</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Khung nhóm</string>
+   </property>
+   <widget class="QPushButton" name="btnChao">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>80</y>
+      <width>140</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string>#btnChao { color: #ffffff; background-color: #1e88e5; }</string>
+    </property>
+    <property name="text">
+     <string>Chào</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lbl1">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>30</y>
+      <width>100</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Chữ</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QLineEdit" name="txtTen">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>30</y>
+     <width>160</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Nhập tên…</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="cbo1">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>80</y>
+     <width>140</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>6A</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>7B</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>8C</string>
+    </property>
+   </item>
+  </widget>
+  <widget class="QComboBox" name="cbo2">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>110</y>
+     <width>140</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>6A</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>7B</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>8C</string>
+    </property>
+   </item>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

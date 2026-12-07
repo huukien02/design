@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>360</width>
+    <height>340</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Đăng ký</string>
+  </property>
+  <widget class="QGroupBox" name="groupBox">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>11</y>
+     <width>338</width>
+     <height>126</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Thông tin</string>
+   </property>
+   <widget class="QLabel" name="lblTen">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>27</y>
+      <width>22</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Tên:</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="txtTen">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>27</y>
+      <width>287</width>
+      <height>26</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblLop">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>59</y>
+      <width>23</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Lớp:</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="cboLop">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>59</y>
+      <width>287</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <item>
+     <property name="text">
+      <string>6A</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>7B</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QCheckBox" name="chkDongY">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>91</y>
+      <width>316</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Em đồng ý nội quy</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QListWidget" name="lstMon">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>143</y>
+     <width>338</width>
+     <height>154</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btnOK">
+   <property name="geometry">
+    <rect>
+     <x>181</x>
+     <y>303</y>
+     <width>81</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Đăng ký</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btnHuy">
+   <property name="geometry">
+    <rect>
+     <x>268</x>
+     <y>303</y>
+     <width>81</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Hủy</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

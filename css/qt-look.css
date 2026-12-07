@@ -1,0 +1,186 @@
+/* Mô phỏng hình dạng cửa sổ và widget Qt (kiểu Fusion/Windows) trên bàn vẽ */
+
+.qt-window {
+  display: inline-block; position: relative; background: #f0f0f0;
+  border: 1px solid #8a94a6; box-shadow: 0 8px 28px rgba(30, 40, 60, .25);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.qt-titlebar {
+  display: flex; align-items: center; height: 30px; padding: 0 0 0 10px;
+  background: #fff; border-bottom: 1px solid #e2e2e2; font-size: 12px; color: #222;
+}
+.qt-title-icon { width: 14px; height: 14px; border-radius: 3px; background: #41cd52; margin-right: 8px; }
+.qt-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qt-winbtns { display: flex; }
+.qt-winbtns i { width: 40px; text-align: center; font-size: 11px; color: #333; }
+
+.qt-body { position: relative; overflow: hidden; background: #f0f0f0; color: #000; }
+/* Lưới vẽ đè lên trên (để vẫn thấy khi cửa sổ có màu nền riêng) */
+.qt-body.show-grid::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(100, 110, 125, .45) 1px, transparent 1.2px);
+  background-size: 10px 10px; background-position: -5px -5px;
+}
+
+.form-resize {
+  position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px;
+  background: #0d6efd; border: 2px solid #fff; border-radius: 3px; cursor: nwse-resize;
+  box-shadow: 0 0 0 1px #0d6efd;
+}
+.qt-window.preview .form-resize { display: none; }
+
+/* ---- Khung bao mỗi đối tượng ---- */
+.qw { position: absolute; box-sizing: border-box; font-size: 12px; line-height: 1.2; }
+.qw > *:not(.rh):not(.qw-badge):not(.qw-kids) { position: absolute; inset: 0; box-sizing: border-box; margin: 0; }
+.qw-kids { position: absolute; inset: 0; overflow: hidden; }
+.qt-body.dragging .qw-kids { overflow: visible; }
+
+/* Chế độ thiết kế: không cho tương tác với ô nhập thật */
+.qt-window:not(.preview) .qw * { pointer-events: none; }
+.qt-window:not(.preview) .qw .rh { pointer-events: auto; }
+/* …nhưng đối tượng nằm TRONG khung (khung nhóm, khung trơn, thẻ) vẫn phải bấm / kéo được */
+.qt-window:not(.preview) .qw .qw { pointer-events: auto; }
+.qt-window:not(.preview) .qw { cursor: move; }
+
+.qw.selected { outline: 2px solid #0d6efd; outline-offset: 1px; z-index: 5; }
+.qw.moving { opacity: .85; z-index: 10; }
+.qw.drop-target > .qt-group { background: rgba(13, 110, 253, .1); border-color: #0d6efd; }
+.qw-badge {
+  position: absolute; left: -2px; top: -21px; background: #0d6efd; color: #fff;
+  font: 600 11px/1 Consolas, monospace; padding: 3px 6px; border-radius: 4px 4px 4px 0;
+  white-space: nowrap; pointer-events: none; z-index: 6;
+}
+.rh {
+  position: absolute; width: 9px; height: 9px; background: #fff; border: 2px solid #0d6efd;
+  border-radius: 2px; z-index: 7;
+}
+.rh-n { top: -6px; left: calc(50% - 4px); cursor: ns-resize; }
+.rh-s { bottom: -6px; left: calc(50% - 4px); cursor: ns-resize; }
+.rh-e { right: -6px; top: calc(50% - 4px); cursor: ew-resize; }
+.rh-w { left: -6px; top: calc(50% - 4px); cursor: ew-resize; }
+.rh-ne { right: -6px; top: -6px; cursor: nesw-resize; }
+.rh-nw { left: -6px; top: -6px; cursor: nwse-resize; }
+.rh-se { right: -6px; bottom: -6px; cursor: nwse-resize; }
+.rh-sw { left: -6px; bottom: -6px; cursor: nesw-resize; }
+
+.marquee {
+  position: absolute; border: 1px dashed #0d6efd; background: rgba(13, 110, 253, .08);
+  z-index: 20; pointer-events: none;
+}
+
+/* ---- Hình dạng từng widget ---- */
+.qw button, .qw input, .qw select, .qw textarea { font: inherit; color: inherit; }
+
+.qt-label {
+  display: flex; align-items: center; white-space: pre; overflow: hidden; padding: 0 1px;
+}
+.qt-label.align-center { justify-content: center; text-align: center; }
+.qt-label.align-right { justify-content: flex-end; text-align: right; }
+
+.qt-button {
+  background: linear-gradient(#fdfdfd, #e9e9e9); border: 1px solid #adadad; border-radius: 3px;
+  padding: 0 4px; white-space: nowrap; overflow: hidden; color: #000;
+}
+.qt-window.preview .qt-button:hover { border-color: #0078d7; background: #e5f1fb; }
+.qt-window.preview .qt-button:active { background: #cce4f7; }
+
+.qt-lineedit, .qt-textedit, .qt-spinbox {
+  background: #fff; border: 1px solid #a9a9a9; border-radius: 2px; padding: 1px 4px; outline: none;
+}
+.qt-lineedit:focus, .qt-textedit:focus, .qt-spinbox:focus { border-color: #0078d7; }
+.qt-textedit { resize: none; padding: 3px 4px; }
+.qt-lineedit::placeholder, .qt-textedit::placeholder { color: #9a9a9a; }
+.qt-lineedit[readonly], .qt-textedit[readonly] { background: #f7f7f7; }
+
+.qt-check { display: flex; align-items: center; gap: 5px; white-space: pre; overflow: hidden; }
+.qt-check input { width: 13px; height: 13px; margin: 0; flex: 0 0 auto; accent-color: #0078d7; }
+
+.qt-combo {
+  background: linear-gradient(#fdfdfd, #ececec); border: 1px solid #adadad; border-radius: 3px;
+  padding: 0 4px; outline: none;
+}
+
+.qt-list {
+  background: #fff; border: 1px solid #a9a9a9; overflow: auto; padding: 1px;
+}
+.qt-list-item { padding: 1px 3px; white-space: pre; }
+.qt-list-item.active { background: #0078d7; color: #fff; }
+
+.qt-group {
+  border: 1px solid #c5c5c5; border-radius: 3px; padding: 0; min-width: 0;
+}
+/* ---- Các loại thêm ---- */
+.qt-window:not(.preview) .qw .qt-tab { pointer-events: auto; cursor: pointer; }
+
+.qt-image { overflow: hidden; display: flex; align-items: flex-start; justify-content: flex-start; }
+.qt-image img.fill { width: 100%; height: 100%; object-fit: fill; }
+.qt-image img.natural { max-width: none; }
+.qt-image.ph {
+  align-items: center; justify-content: center; flex-direction: column; gap: 2px;
+  border: 1px dashed #9aa3b0; background: repeating-linear-gradient(45deg, #f7f9fc, #f7f9fc 6px, #eef1f6 6px, #eef1f6 12px);
+  color: #7a8494; font-size: 11px; text-align: center; padding: 2px;
+}
+.qt-image.ph i { font-size: 22px; }
+.qt-image.ph span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.qt-line { display: flex; align-items: center; justify-content: center; }
+.qt-line.h::before { content: ""; width: 100%; border-top: 1px solid #a0a0a0; border-bottom: 1px solid #fff; }
+.qt-line.v::before { content: ""; height: 100%; border-left: 1px solid #a0a0a0; border-right: 1px solid #fff; }
+
+.qt-progress { display: flex; align-items: center; gap: 6px; }
+.qt-progress .groove { flex: 1; height: 6px; border-radius: 3px; background: #d6d6d6; overflow: hidden; }
+.qt-progress .bar { height: 100%; background: #0067c0; border-radius: 3px; }
+.qt-progress .txt { min-width: 30px; text-align: right; }
+
+.qt-lcd {
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 6px;
+  font-family: "Consolas", "Courier New", monospace; font-weight: bold; letter-spacing: 2px;
+  border: 1px solid #a0a0a0; overflow: hidden; line-height: 1;
+}
+
+.qt-slider-wrap { display: flex; align-items: center; justify-content: center; }
+.qt-slider-wrap .qt-slider { width: 100%; margin: 0; accent-color: #0067c0; }
+.qt-slider-wrap.v .qt-slider { writing-mode: vertical-lr; direction: rtl; width: auto; height: 100%; }
+
+.qt-dial { display: flex; align-items: center; justify-content: center; }
+.qt-dial .face {
+  position: relative; width: min(100%, 100cqh); aspect-ratio: 1; max-height: 100%;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #dcdcdc); border: 1px solid #9a9a9a;
+}
+.qt-dial { container-type: size; }
+.qt-dial .knob { position: absolute; inset: 0; }
+.qt-dial .knob::after {
+  content: ""; position: absolute; left: calc(50% - 3px); top: 8%; width: 6px; height: 6px;
+  border-radius: 50%; background: #0067c0;
+}
+
+.qt-date { display: flex; background: #fff; border: 1px solid #a9a9a9; border-radius: 2px; overflow: hidden; }
+.qt-date input { flex: 1; min-width: 0; border: 0; outline: none; padding: 0 4px; background: transparent; }
+.qt-date .btn-dd { width: 18px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #444; }
+
+.qt-table { background: #fff; border: 1px solid #a9a9a9; overflow: auto; }
+.qt-table table { border-collapse: collapse; font-size: inherit; }
+.qt-table th, .qt-table td { border: 1px solid #e0e0e0; height: 30px; padding: 0 4px; white-space: nowrap; }
+.qt-table thead th { height: 24px; background: #f5f5f5; font-weight: normal; min-width: 100px; text-align: center; }
+.qt-table thead th.corner { min-width: 15px; width: 15px; }
+.qt-table tbody th { background: #f5f5f5; font-weight: normal; min-width: 15px; text-align: center; color: #555; }
+.qt-table td { min-width: 100px; }
+
+.qt-frame { border: 1px solid #c8c8c8; border-radius: 0; }
+.qt-frame.shape-NoFrame { border: 1px dashed rgba(0, 0, 0, .18); }
+.qt-window.preview .qt-frame.shape-NoFrame { border-color: transparent; }
+.qt-frame.shape-Box { border: 1px solid #000; }
+.qt-frame.shape-Panel, .qt-frame.shape-WinPanel { border: 1px solid; border-color: #a0a0a0 #fff #fff #a0a0a0; }
+
+.qt-tabs { display: flex; flex-direction: column; }
+.qt-tabbar { display: flex; height: 21px; flex: 0 0 auto; padding-left: 2px; }
+.qt-tab {
+  padding: 2px 10px 0; border: 1px solid #c5c5c5; border-bottom: 0; margin-right: -1px; background: #ececec;
+  border-radius: 4px 4px 0 0; white-space: nowrap; height: 21px; box-sizing: border-box;
+}
+.qt-tab.active { background: #fff; position: relative; z-index: 1; height: 22px; }
+.qt-tabpage { flex: 1; border: 1px solid #c5c5c5; background: #fff; margin-top: 0; }
+
+.qt-group legend {
+  float: none; width: auto; font-size: inherit; margin: 0 0 0 7px; padding: 0 3px; line-height: 1.2;
+}

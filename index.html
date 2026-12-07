@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Designer</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="vendor/bootstrap-icons/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/qt-look.css" />
+    <style id="qssStyle"></style>
+  </head>
+  <body>
+    <!-- THANH CÔNG CỤ -->
+    <header id="toolbar" class="d-flex align-items-center gap-1 px-2">
+      <div class="brand me-2"><img src="favicon.svg" alt="" class="brand-logo"> Designer</div>
+
+      <div class="tb-group">
+        <button
+          class="tb-btn"
+          data-action="new"
+          data-bs-toggle="tooltip"
+          title="Tạo cửa sổ mới"
+        >
+          <i class="bi bi-file-earmark-plus"></i><span>Mới</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="open"
+          data-bs-toggle="tooltip"
+          title="Mở file .ui (Ctrl+O)"
+        >
+          <i class="bi bi-folder2-open"></i><span>Mở</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="save"
+          data-bs-toggle="tooltip"
+          title="Lưu file .ui (Ctrl+S)"
+        >
+          <i class="bi bi-floppy"></i><span>Lưu</span>
+        </button>
+        <button
+          class="tb-btn adv-only"
+          data-action="saveAs"
+          data-bs-toggle="tooltip"
+          title="Lưu thành file khác (Ctrl+Shift+S)"
+        >
+          <i class="bi bi-save2"></i><span>Lưu thành</span>
+        </button>
+      </div>
+
+      <div class="tb-group">
+        <button
+          class="tb-btn"
+          id="btnUndo"
+          data-action="undo"
+          data-bs-toggle="tooltip"
+          title="Hoàn tác (Ctrl+Z)"
+        >
+          <i class="bi bi-arrow-counterclockwise"></i><span>Hoàn tác</span>
+        </button>
+        <button
+          class="tb-btn adv-only"
+          id="btnRedo"
+          data-action="redo"
+          data-bs-toggle="tooltip"
+          title="Làm lại (Ctrl+Y)"
+        >
+          <i class="bi bi-arrow-clockwise"></i><span>Làm lại</span>
+        </button>
+      </div>
+
+      <div class="tb-group">
+        <button
+          class="tb-btn adv-only"
+          id="btnDuplicate"
+          data-action="duplicate"
+          data-bs-toggle="tooltip"
+          title="Nhân bản đối tượng đang chọn (Ctrl+D)"
+        >
+          <i class="bi bi-copy"></i><span>Nhân bản</span>
+        </button>
+        <button
+          class="tb-btn text-danger"
+          id="btnDelete"
+          data-action="delete"
+          data-bs-toggle="tooltip"
+          title="Xóa đối tượng đang chọn (Delete)"
+        >
+          <i class="bi bi-trash"></i><span>Xóa</span>
+        </button>
+        <button
+          class="tb-btn adv-only"
+          id="btnGrid"
+          data-action="grid"
+          data-bs-toggle="tooltip"
+          title="Bật/tắt lưới hút (giữ Alt khi kéo để tạm tắt)"
+        >
+          <i class="bi bi-grid-3x3"></i><span>Lưới</span>
+        </button>
+      </div>
+
+      <div class="tb-group d-none adv-only" id="alignGroup">
+        <button
+          class="tb-btn"
+          data-action="alignLeft"
+          data-bs-toggle="tooltip"
+          title="Thẳng mép trái"
+        >
+          <i class="bi bi-align-start"></i><span>Trái</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="alignRight"
+          data-bs-toggle="tooltip"
+          title="Thẳng mép phải"
+        >
+          <i class="bi bi-align-end"></i><span>Phải</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="alignTop"
+          data-bs-toggle="tooltip"
+          title="Thẳng mép trên"
+        >
+          <i class="bi bi-align-top"></i><span>Trên</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="alignBottom"
+          data-bs-toggle="tooltip"
+          title="Thẳng mép dưới"
+        >
+          <i class="bi bi-align-bottom"></i><span>Dưới</span>
+        </button>
+      </div>
+
+      <div class="ms-auto tb-group border-0">
+        <button
+          class="tb-btn tb-primary"
+          id="btnPreview"
+          data-action="preview"
+          data-bs-toggle="tooltip"
+          title="Xem thử cửa sổ (Ctrl+R)"
+        >
+          <i class="bi bi-eye"></i><span>Xem trước</span>
+        </button>
+        <button
+          class="tb-btn adv-only"
+          data-action="names"
+          data-bs-toggle="tooltip"
+          title="Danh sách tên các đối tượng để dùng trong Python"
+        >
+          <i class="bi bi-card-list"></i><span>Danh sách tên</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="code"
+          data-bs-toggle="tooltip"
+          title="Đoạn mã Python mẫu để nạp file .ui"
+        >
+          <i class="bi bi-filetype-py"></i><span>Mã Python</span>
+        </button>
+        <button
+          class="tb-btn"
+          id="btnMode"
+          data-action="mode"
+          data-bs-toggle="tooltip"
+          title="Hiện đầy đủ đối tượng và tuỳ chọn"
+        >
+          <i class="bi bi-toggle-off"></i><span>Nâng cao</span>
+        </button>
+        <button
+          class="tb-btn"
+          data-action="help"
+          data-bs-toggle="tooltip"
+          title="Hướng dẫn"
+        >
+          <i class="bi bi-question-circle"></i><span>Hướng dẫn</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HỘP ĐỒ CHƠI -->
+      <aside id="palette">
+        <div class="panel-title">
+          <i class="bi bi-box-seam"></i> Đối tượng
+        </div>
+        <div class="px-2 pt-2 adv-only">
+          <input
+            id="paletteSearch"
+            class="form-control form-control-sm"
+            type="search"
+            placeholder="🔍 Tìm… (vd: nút, bảng)"
+          />
+        </div>
+        <div class="panel-hint">Kéo vào cửa sổ hoặc bấm để thêm</div>
+        <div id="paletteBasic" class="palette-items simple-only"></div>
+        <div class="simple-only px-2">
+          <button type="button" id="paletteMoreBtn" class="btn btn-outline-primary w-100"></button>
+          <div id="paletteMore" class="palette-items d-none"></div>
+        </div>
+        <div id="paletteList" class="adv-only"></div>
+      </aside>
+
+      <!-- BÀN VẼ -->
+      <section id="canvasArea">
+        <div id="formWindow" class="qt-window">
+          <div class="qt-titlebar">
+            <span class="qt-title-icon"></span>
+            <span id="formTitle" class="qt-title"></span>
+            <span class="qt-winbtns"
+              ><i class="bi bi-dash-lg"></i><i class="bi bi-square"></i
+              ><i class="bi bi-x-lg"></i
+            ></span>
+          </div>
+          <div id="formBody" class="qt-body"></div>
+          <div
+            id="formResize"
+            class="form-resize"
+            title="Kéo để đổi kích thước cửa sổ"
+          ></div>
+        </div>
+      </section>
+
+      <!-- THUỘC TÍNH -->
+      <aside id="propsPanel">
+        <div class="panel-title"><i class="bi bi-sliders"></i> Thuộc tính</div>
+        <div id="propsBody"></div>
+      </aside>
+    </main>
+
+    <footer id="statusbar" class="d-flex gap-3 px-3">
+      <span
+        ><i class="bi bi-file-earmark-code"></i> <span id="fileName"></span
+      ></span>
+      <span id="countText"></span>
+      <span>Cửa sổ: <span id="formSize"></span></span>
+      <span id="statusText" class="text-primary"></span>
+      <span class="ms-auto text-muted adv-only"
+        >Ctrl+Z hoàn tác · Shift+bấm chọn nhiều · Mũi tên dịch chuyển</span
+      >
+    </footer>
+
+    <input type="file" id="fileInput" accept=".ui" hidden />
+    <input
+      type="file"
+      id="imageInput"
+      accept="image/png,image/jpeg,image/gif,image/bmp"
+      hidden
+    />
+    <div
+      id="toastBox"
+      class="toast-container position-fixed bottom-0 end-0 p-3"
+    ></div>
+
+    <!-- HỘP THOẠI: DANH SÁCH TÊN -->
+    <div class="modal fade" id="namesModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-card-list"></i> Danh sách tên đối tượng
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted">
+              Trong Python, sau khi <code>win = uic.loadUi("...")</code>, gọi
+              từng đối tượng bằng <code>win.</code> + tên.
+            </p>
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Loại</th>
+                  <th>Gọi trong Python</th>
+                  <th>Lệnh hay dùng</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="namesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HỘP THOẠI: MÃ MẪU -->
+    <div class="modal fade" id="codeModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-filetype-py"></i> Mã mẫu PyQt6
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ol class="small">
+              <li>Lưu giao diện thành file <code>.ui</code>.</li>
+              <li>
+                Tạo file Python (ví dụ
+                <code id="codeFileHint">giao_dien.py</code>)
+                <b>cùng thư mục</b>, dán đoạn mã dưới đây vào.
+              </li>
+              <li>
+                Chạy file Python và viết thêm lệnh vào các hàm
+                <code>khi_bam_...</code>.
+              </li>
+            </ol>
+            <pre id="codeBox" class="code-box"></pre>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="btnCopyCode">
+              <i class="bi bi-clipboard"></i> Sao chép mã
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HỘP THOẠI: HƯỚNG DẪN -->
+    <div class="modal fade" id="helpModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-question-circle"></i> Hướng dẫn nhanh
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body help">
+            <div class="step">
+              <span class="num">1</span>
+              <div>
+                <b>Kéo đối tượng vào cửa sổ.</b> Lấy từ khung <b>Đối tượng</b> bên
+                trái (hoặc bấm vào để thêm nhanh).
+              </div>
+            </div>
+            <div class="step">
+              <span class="num">2</span>
+              <div>
+                <b>Sắp xếp.</b> Kéo để di chuyển, kéo các ô vuông nhỏ ở mép để
+                đổi kích thước. Giữ <kbd>Shift</kbd> và bấm để chọn nhiều, rồi
+                dùng nút căn thẳng hàng.
+              </div>
+            </div>
+            <div class="step">
+              <span class="num">3</span>
+              <div>
+                <b>Đặt tên cho đối tượng</b> ở bảng <b>Thuộc tính</b> bên phải.
+                Tên chỉ gồm chữ không dấu, số và <code>_</code>, ví dụ
+                <code>btnTinh</code>, <code>txtHoTen</code>,
+                <code>lblKetQua</code>.
+              </div>
+            </div>
+            <div class="step">
+              <span class="num">4</span>
+              <div><b>Sửa chữ, màu, cỡ chữ</b> cũng ở bảng Thuộc tính.</div>
+            </div>
+            <div class="step">
+              <span class="num">5</span>
+              <div><b>Bấm Xem trước</b> để thử gõ, bấm như cửa sổ thật.</div>
+            </div>
+            <div class="step">
+              <span class="num">6</span>
+              <div>
+                <b>Lưu</b> thành file <code>.ui</code>, rồi bấm <b>Mã mẫu</b> để
+                lấy đoạn Python nạp giao diện.
+              </div>
+            </div>
+            <hr />
+            <p class="mb-1"><b>Gợi ý đặt tên theo loại:</b></p>
+            <p class="small">
+              <code>lbl</code> Chữ · <code>btn</code> Nút bấm ·
+              <code>txt</code> Ô nhập · <code>spn</code> Ô nhập số ·
+              <code>chk</code> Ô đánh dấu · <code>rad</code> Nút chọn một ·
+              <code>cbo</code> Danh sách thả xuống · <code>lst</code> Danh sách
+              · <code>grp</code> Khung nhóm
+            </p>
+            <p class="small text-muted mb-0">
+              Bài đang làm được tự lưu trong trình duyệt. Có thể kéo file
+              <code>.ui</code> từ máy tính thả vào trang để mở.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HỘP THOẠI: CẢNH BÁO GHI ĐÈ FILE -->
+    <div class="modal fade" id="overwriteModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning-subtle">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Ghi đè file?</h5>
+                </div>
+                <div class="modal-body" id="overwriteBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-warning" data-ow="overwrite"><i class="bi bi-floppy"></i> Ghi đè</button>
+                    <button type="button" class="btn btn-outline-primary" data-ow="saveas"><i class="bi bi-save2"></i> Lưu thành file khác</button>
+                    <button type="button" class="btn btn-secondary" data-ow="cancel">Hủy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HỘP THOẠI: HƯỚNG DẪN TỪNG ĐỐI TƯỢNG -->
+    <div class="modal fade" id="guideModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="guideTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="guideBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="guideAdd">
+                        <i class="bi bi-plus-lg"></i> Thêm vào cửa sổ
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HỘP THOẠI: KHÔI PHỤC BÀI ĐANG LÀM -->
+    <div
+      class="modal fade"
+      id="restoreModal"
+      tabindex="-1"
+      data-bs-backdrop="static"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-clock-history"></i> Tiếp tục bài đang làm?
+            </h5>
+          </div>
+          <div class="modal-body">
+            <p>Lần trước đang làm dở:</p>
+            <p class="fw-bold" id="restoreInfo"></p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Làm bài mới
+            </button>
+            <button type="button" class="btn btn-primary" id="btnRestore">
+              <i class="bi bi-arrow-counterclockwise"></i> Tiếp tục
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/widgets-spec.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/ui-writer.js"></script>
+    <script src="js/layout-engine.js"></script>
+    <script src="js/ui-reader.js"></script>
+    <script src="js/qss.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/widget-guide.js"></script>
+    <script src="js/palette.js"></script>
+    <script src="js/properties.js"></script>
+    <script src="js/file-io.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/smart.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

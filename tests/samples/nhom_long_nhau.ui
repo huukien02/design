@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>360</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Cửa sổ</string>
+  </property>
+  <widget class="QGroupBox" name="grpGioiTinh">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>10</y>
+     <width>300</width>
+     <height>200</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Giới tính</string>
+   </property>
+   <widget class="QGroupBox" name="grpTrong">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>30</y>
+      <width>160</width>
+      <height>120</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string>#grpTrong { background-color: #fdd835; }</string>
+    </property>
+    <property name="title">
+     <string>Bên trong</string>
+    </property>
+    <widget class="QCheckBox" name="chkDongY">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>30</y>
+       <width>120</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Đồng ý</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="cboLop">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>140</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>6A</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>7B</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>8C</string>
+      </property>
+     </item>
+    </widget>
+   </widget>
+   <widget class="QRadioButton" name="radNam">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>30</y>
+      <width>120</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Nam</string>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QRadioButton" name="radNu">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>60</y>
+      <width>120</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Nữ</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QListWidget" name="lstMon">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>10</y>
+     <width>160</width>
+     <height>120</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>Toán</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Văn</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Tin học</string>
+    </property>
+   </item>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

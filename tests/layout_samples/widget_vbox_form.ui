@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>360</width><height>340</height></rect></property>
+  <property name="windowTitle"><string>Đăng ký</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title"><string>Thông tin</string></property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblTen"><property name="text"><string>Tên:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="txtTen"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblLop"><property name="text"><string>Lớp:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="cboLop">
+        <item><property name="text"><string>6A</string></property></item>
+        <item><property name="text"><string>7B</string></property></item>
+       </widget>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <widget class="QCheckBox" name="chkDongY"><property name="text"><string>Em đồng ý nội quy</string></property></widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QListWidget" name="lstMon"/>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnOK"><property name="text"><string>Đăng ký</string></property></widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnHuy"><property name="text"><string>Hủy</string></property></widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
